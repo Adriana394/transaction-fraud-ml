@@ -1,18 +1,19 @@
 # Fraud Detection Deployment
 
-This folder contains the files used to deploy the trained model as a live app on Hugging Face Spaces using Gradio.
+This folder contains the files used to deploy the trained Random Forest model as a Gradio app on Hugging Face Spaces.
 
-## 🚀 Try the App
+## Try the App
 
-👉 [Open the App on Hugging Face](https://huggingface.co/spaces/Adriana213/fraud-predictor)
+[Open the app on Hugging Face](https://huggingface.co/spaces/Adriana213/fraud-predictor)
 
-## 🧩 Files
+## Files
 
-- `app.py`: The full Gradio interface including preprocessing, prediction logic, and threshold
-- `rf_model_bundle.pkl`: The trained pipeline (preprocessor + feature selector + classifier)
-- `requirements.txt`: Dependencies for the Hugging Face Space
+- `app.py`: Gradio interface and prediction function.
+- `rf_model_bundle.pkl`: Trained pipeline bundle used by the app.
+- `requirements.txt`: Dependencies for the Hugging Face Space.
 
-## 💡 Notes
+## Notes
 
-- The app uses all 15 original input features (as expected by the model pipeline)
-- Threshold was optimized for best F1-Score based on test set evaluation
+- `app.py` loads `rf_model_bundle.pkl` relative to the deployment folder, so it can be started from different working directories.
+- The app uses the selected Random Forest model with a custom probability threshold.
+- This is an educational portfolio demo. The `nameDest_fraud_rate` input is a known leakage risk unless it is computed from strictly historical data only.
